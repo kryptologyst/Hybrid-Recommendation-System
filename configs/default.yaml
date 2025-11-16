@@ -1,0 +1,81 @@
+# Configuration for the Hybrid Recommendation System
+
+# Data settings
+data_dir: "data"
+n_users: 1000
+n_items: 500
+n_interactions: 10000
+test_size: 0.2
+random_seed: 42
+
+# Evaluation settings
+k_values: [5, 10, 20]
+n_recommendations: 20
+
+# Model configurations
+models:
+  # Collaborative filtering models
+  popularity:
+    enabled: true
+  
+  user_cf:
+    enabled: true
+    n_neighbors: 50
+  
+  item_cf:
+    enabled: true
+    n_neighbors: 50
+  
+  # Content-based models
+  tfidf:
+    enabled: true
+    max_features: 1000
+    ngram_range: [1, 2]
+  
+  category:
+    enabled: true
+  
+  # Hybrid models
+  weighted_hybrid:
+    enabled: true
+    alpha: 0.5
+  
+  switching_hybrid:
+    enabled: true
+  
+  cascade_hybrid:
+    enabled: true
+
+# Feature processing settings
+feature_processing:
+  text_features:
+    max_features: 1000
+    ngram_range: [1, 2]
+    stop_words: "english"
+  
+  categorical_features:
+    enabled: true
+  
+  numerical_features:
+    enabled: true
+    normalize: true
+
+# Evaluation settings
+evaluation:
+  metrics:
+    - "precision@k"
+    - "recall@k"
+    - "ndcg@k"
+    - "map@k"
+    - "hit_rate@k"
+    - "coverage"
+    - "diversity"
+    - "novelty"
+  
+  k_values: [5, 10, 20]
+  n_recommendations: 20
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
